@@ -121,6 +121,16 @@
             transform: translateY(-2px);
         }
 
+        .nav-apply-btn.disabled,
+        .nav-apply-btn.disabled:hover {
+            background: rgba(196, 217, 60, 0.3) !important;
+            color: rgba(255, 255, 255, 0.75) !important;
+            cursor: not-allowed;
+            user-select: none;
+            transform: none;
+            box-shadow: none;
+        }
+
         /* Hamburger Menu */
         .hamburger {
             display: none;
@@ -634,7 +644,7 @@
             <a href="index.html#info">Build the Future</a>
             <a href="index.html#press">In the Press</a>
             <a href="winners.html" class="active">Past Winners</a>
-            <a href="apply.html" class="nav-apply-btn">Apply Here</a>
+            <span class="nav-apply-btn disabled" aria-disabled="true" title="Applications are closed">Applications Closed</span>
         </div>
     </nav>
 

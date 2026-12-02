@@ -167,6 +167,16 @@
             transform: translateY(-2px);
         }
 
+        .nav-apply-btn.disabled,
+        .nav-apply-btn.disabled:hover {
+            background: rgba(196, 217, 60, 0.3) !important;
+            color: rgba(255, 255, 255, 0.75) !important;
+            cursor: not-allowed;
+            user-select: none;
+            transform: none;
+            box-shadow: none;
+        }
+
         /* Hamburger Menu */
         .hamburger {
             display: none;
@@ -900,7 +910,7 @@
             <a href="index.html#info">Build the Future</a>
             <a href="index.html#press">In the Press</a>
             <a href="winners.html">Past Winners</a>
-            <a href="#apply-form" class="nav-apply-btn">Apply Here</a>
+            <span class="nav-apply-btn disabled" aria-disabled="true" title="Applications are closed">Applications Closed</span>
         </div>
     </nav>
 
@@ -962,11 +972,8 @@
 
         <div class="form-section" id="apply-form">
             <div class="form-container">
-                <h2>Apply Now</h2>
-                <p>Ready to build the future of freedom technology? Join us in San Francisco, CA on December 2-4, 2026. Fill out the form below to apply.</p>
-
-                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdv2p8vjBaUHNBbjUbp-NOd7sRodpT10vh1e366pbh94eNyvQ/viewform?embedded=true" class="form-iframe" title="AI Hack for Freedom IV application form" width="640" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
-                <p class="form-fallback">Trouble loading the form? <a href="https://forms.gle/CUdy59oTcP6ARz66A" target="_blank" rel="noopener noreferrer">Open it in a new tab</a>.</p>
+                <h2>Applications Closed</h2>
+                <p>Applications for AI Hack for Freedom IV (San Francisco, CA, December 2-4, 2026) are now closed. Thank you to everyone who applied.</p>
             </div>
         </div>
     </div>
