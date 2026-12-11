@@ -606,6 +606,60 @@
             filter: brightness(0) invert(1);
         }
 
+        .afl-lockup {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .afl-lockup > a {
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .afl-subbrand {
+            display: inline-flex !important;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            opacity: 0.9;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .afl-subbrand:hover {
+            opacity: 1;
+        }
+
+        .afl-subbrand span {
+            font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1;
+            transform: translateY(1px);
+        }
+
+        .afl-subbrand img {
+            height: 18px;
+            width: auto;
+            display: block;
+        }
+
+        .footer .afl-lockup {
+            gap: 8px;
+        }
+
+        .footer .afl-subbrand span {
+            font-size: 0.9rem;
+        }
+
+        .footer .afl-subbrand img {
+            height: 22px;
+        }
+
         .sponsor-text {
             font-size: 0.85rem;
             color: rgba(255, 255, 255, 0.8);
@@ -925,7 +979,7 @@
                 <div class="date-highlight">
                     <div class="date-info">
                         <h2>Dates To Be Announced - April, 2027</h2>
-                        <p>AI Freedom Lab • Boston, MA</p>
+                        <p>AI Freedom Lab at Bitcoin Park • Boston, MA</p>
                     </div>
                 </div>
 
@@ -947,9 +1001,15 @@
                         <div class="sponsor-group">
                             <span class="sponsor-text">Presented By:</span>
                             <div class="sponsor-item">
-                                <a href="https://aifreedomlab.org" target="_blank" rel="noopener noreferrer">
-                                    <img src="ai-freedom-lab-2.png" alt="AI Freedom Lab" class="sponsor-logo">
-                                </a>
+                                <div class="afl-lockup">
+                                    <a href="https://aifreedomlab.org" target="_blank" rel="noopener noreferrer">
+                                        <img src="ai-freedom-lab-2.png" alt="AI Freedom Lab" class="sponsor-logo">
+                                    </a>
+                                    <a href="https://bitcoinpark.com/" target="_blank" rel="noopener noreferrer" class="afl-subbrand" aria-label="at Bitcoin Park">
+                                        <span>at</span>
+                                        <img src="bitcoin-park-wordmark-white.svg" alt="Bitcoin Park">
+                                    </a>
+                                </div>
                             </div>
                         </div>
                         <div class="sponsor-group">
@@ -1041,9 +1101,15 @@
     <footer class="footer">
         <div class="container">
             <div style="margin-bottom: 20px;">
-                <a href="https://aifreedomlab.org" target="_blank" rel="noopener noreferrer" style="display: inline-block;">
-                    <img src="ai-freedom-lab-2.png" alt="AI Freedom Lab" class="footer-logo">
-                </a>
+                <div class="afl-lockup">
+                    <a href="https://aifreedomlab.org" target="_blank" rel="noopener noreferrer">
+                        <img src="ai-freedom-lab-2.png" alt="AI Freedom Lab" class="footer-logo">
+                    </a>
+                    <a href="https://bitcoinpark.com/" target="_blank" rel="noopener noreferrer" class="afl-subbrand" aria-label="at Bitcoin Park">
+                        <span>at</span>
+                        <img src="bitcoin-park-wordmark-white.svg" alt="Bitcoin Park">
+                    </a>
+                </div>
             </div>
             <p>Rules for the hackathon are subject to change. Please check back for the most up-to-date version.</p>
         </div>

@@ -153,6 +153,61 @@
             height: clamp(24px, 2.4vw, 30px);
         }
 
+        .afl-lockup {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .afl-lockup > a {
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .afl-subbrand {
+            display: inline-flex !important;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            opacity: 0.92;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .afl-subbrand:hover {
+            opacity: 1;
+        }
+
+        .afl-subbrand span {
+            font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+            font-size: clamp(0.7rem, 1vw, 0.82rem);
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            color: var(--white);
+            line-height: 1;
+            transform: translateY(1px);
+        }
+
+        .afl-subbrand img {
+            height: clamp(16px, 1.5vw, 19px);
+            width: auto;
+            display: block;
+        }
+
+        .footer .afl-lockup {
+            gap: 8px;
+        }
+
+        .footer .afl-subbrand span {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .footer .afl-subbrand img {
+            height: 22px;
+        }
+
         .sponsor-logo-umd {
             height: clamp(42px, 4.8vw, 54px);
             transform: translateY(-5px);
@@ -952,6 +1007,14 @@
                 height: 24px;
             }
 
+            .afl-subbrand img {
+                height: 15px;
+            }
+
+            .afl-subbrand span {
+                font-size: 0.7rem;
+            }
+
             .sponsor-logo {
                 height: 38px;
             }
@@ -1143,6 +1206,14 @@
 
             .sponsor-logo.sponsor-logo-afl {
                 height: 20px;
+            }
+
+            .afl-subbrand img {
+                height: 13px;
+            }
+
+            .afl-subbrand span {
+                font-size: 0.65rem;
             }
 
             .sponsor-text {
@@ -1638,9 +1709,15 @@
                 <div class="sponsor-group">
                     <span class="sponsor-text">Presented By:</span>
                     <div class="sponsor-item">
-                        <a href="https://aifreedomlab.org" target="_blank" rel="noopener noreferrer">
-                            <img src="ai-freedom-lab-2.png" alt="AI Freedom Lab" class="sponsor-logo sponsor-logo-afl">
-                        </a>
+                        <div class="afl-lockup">
+                            <a href="https://aifreedomlab.org" target="_blank" rel="noopener noreferrer">
+                                <img src="ai-freedom-lab-2.png" alt="AI Freedom Lab" class="sponsor-logo sponsor-logo-afl">
+                            </a>
+                            <a href="https://bitcoinpark.com/" target="_blank" rel="noopener noreferrer" class="afl-subbrand" aria-label="at Bitcoin Park">
+                                <span>at</span>
+                                <img src="bitcoin-park-wordmark-white.svg" alt="Bitcoin Park">
+                            </a>
+                        </div>
                     </div>
                 </div>
                 <div class="sponsor-group">
@@ -1791,9 +1868,15 @@
     <footer class="footer">
         <div class="container">
             <div style="text-align: center; margin-bottom: 20px;">
-                <a href="https://aifreedomlab.org" target="_blank" rel="noopener noreferrer" style="display: inline-block; transition: opacity 0.3s ease;">
-                    <img src="ai-freedom-lab-2.png" alt="AI Freedom Lab" style="height: 40px; width: auto; opacity: 0.9;">
-                </a>
+                <div class="afl-lockup">
+                    <a href="https://aifreedomlab.org" target="_blank" rel="noopener noreferrer" style="transition: opacity 0.3s ease;">
+                        <img src="ai-freedom-lab-2.png" alt="AI Freedom Lab" style="height: 40px; width: auto; opacity: 0.9;">
+                    </a>
+                    <a href="https://bitcoinpark.com/" target="_blank" rel="noopener noreferrer" class="afl-subbrand" aria-label="at Bitcoin Park">
+                        <span>at</span>
+                        <img src="bitcoin-park-wordmark-white.svg" alt="Bitcoin Park">
+                    </a>
+                </div>
             </div>
             <p>Rules for the hackathon are subject to change. Please check back for the most up-to-date version.</p>
         </div>
