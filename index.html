@@ -6,9 +6,10 @@
     <link rel="icon" type="image/png" href="H4F Brandmark.png">
     <link rel="apple-touch-icon" href="H4F Brandmark.png">
     <title>AI Hack for Freedom V - Boston, MA</title>
+    <link rel="canonical" href="https://aihackforfreedom.org/">
     <script>
-        if (window.location.pathname.endsWith('/index.html')) {
-            window.history.replaceState(null, '', '/' + window.location.search + window.location.hash);
+        if (/\/index\.html$/i.test(window.location.pathname)) {
+            window.location.replace('/' + window.location.search + window.location.hash);
         }
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
