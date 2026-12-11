@@ -1,60 +1,21 @@
 <script>
-    // Get the current pathname
-    const currentPath = window.location.pathname.toLowerCase();
-    
-    // Define internal redirects
-    const redirects = {
-        '/imagineif': '/imagineif/',
-        '/imagineif/': '/imagineif/',
-        '/imagineif.html': '/imagineif/',
-        '/imagineif/index_imagineif.html': '/imagineif/',
-        '/custody-treasury': '/custody-treasury/custody-treasury-summit.html',
-        '/opdaily': '/opdaily.html',
-        '/custody': '/custody.html',
-        '/pay': '/pay.html',
-        '/september': '/september.html',
-        '/ark': '/ark.html',
-        '/nacc': '/nacc.html',
-        '/ten31': '/ten31.html',
-        '/foundry': '/foundry.html',
-        '/unchained': '/unchained.html',
-        '/cholla': '/cholla.html',
-        '/blockstream': '/blockstream.html',
-        '/clsk': '/clsk.html',
-        '/cleanspark': '/cleanspark.html',
-        '/satoshipacioli': '/satoshipacioli.html',
-        '/sp': '/sp.html',
-        '/if': '/if.html',
-        '/IF': '/if.html',
-        '/cts': '/cts.html',
-        '/bestday': '/bestday.html',
-        '/nems26ticket': '/nems26ticket.html',
-        '/nems26': '/nems26.html',
-        '/schedule': '/imagineif/if-schedule.html',
-        '/custody-whitepaper': '/custody-whitepaper.html',
-        '/apply': '/apply.html',
-        '/h4f4': 'https://forms.gle/SVyjJXLrDvgiPMgeA',
-        '/h4f4/': 'https://forms.gle/SVyjJXLrDvgiPMgeA',
-    };
+    (function () {
+        const currentPath = window.location.pathname.toLowerCase();
 
-    // Check if there's a match in the redirects object
-    if (redirects[currentPath]) {
-        window.location.href = redirects[currentPath];
-        return;
-    }
+        const redirects = {
+            '/apply/': '/apply',
+            '/judge/': '/judge',
+            '/winners/': '/winners',
+            '/schedule/': '/schedule',
+            '/h4f4': 'https://forms.gle/SVyjJXLrDvgiPMgeA',
+            '/h4f4/': 'https://forms.gle/SVyjJXLrDvgiPMgeA',
+        };
 
-    // Handle case-insensitive imagineif variations
-    if (currentPath.includes('imagineif')) {
-        window.location.href = '/imagineif/';
-        return;
-    }
+        if (redirects[currentPath]) {
+            window.location.replace(redirects[currentPath] + window.location.search + window.location.hash);
+            return;
+        }
 
-    // Handle case-insensitive custody-treasury variations
-    if (currentPath.includes('custody-treasury')) {
-        window.location.href = '/custody-treasury/custody-treasury-summit.html';
-        return;
-    }
-
-    // If no redirect found, go to home page
-    window.location.href = '/';
+        window.location.replace('/');
+    })();
 </script>

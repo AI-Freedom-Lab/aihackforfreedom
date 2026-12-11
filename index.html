@@ -6,6 +6,11 @@
     <link rel="icon" type="image/png" href="H4F Brandmark.png">
     <link rel="apple-touch-icon" href="H4F Brandmark.png">
     <title>AI Hack for Freedom V - Boston, MA</title>
+    <script>
+        if (window.location.pathname.endsWith('/index.html')) {
+            window.history.replaceState(null, '', '/' + window.location.search + window.location.hash);
+        }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1689,8 +1694,8 @@
             <a href="#top">Home</a>
             <a href="#info">Build the Future</a>
             <a href="#press">In the Press</a>
-            <a href="winners.html">Past Winners</a>
-            <a href="apply.html" class="nav-apply-btn">Apply Here</a>
+            <a href="/winners">Past Winners</a>
+            <a href="/apply" class="nav-apply-btn">Apply Here</a>
         </div>
     </nav>
 
@@ -1701,7 +1706,7 @@
             <p style="font-size: clamp(1rem, 3vw, 2rem); margin-bottom: clamp(8px, 1.5vh, 12px); font-weight: 600;">Boston, MA</p>
             <p style="font-size: clamp(1rem, 3vw, 2rem); margin-bottom: clamp(12px, 2vh, 18px); font-weight: 600;">Dates To Be Announced - April, 2027</p>
             <div style="margin-bottom: clamp(10px, 2vh, 20px);">
-                <a href="apply.html" class="hero-cta">APPLY HERE</a>
+                <a href="/apply" class="hero-cta">APPLY HERE</a>
             </div>
         </div>
         <div class="sponsor-section">
@@ -1800,7 +1805,7 @@
                     <h2>APPLICATIONS ARE OPEN</h2>
                     <p>AI Hack for Freedom V is coming to Boston, MA — Dates To Be Announced - April, 2027.<br>Apply now to join developers and activists building freedom tech.</p>
                     <div style="margin-bottom: clamp(5px, 1vh, 10px);">
-                        <a href="apply.html" class="cta-button">APPLY HERE</a>
+                        <a href="/apply" class="cta-button">APPLY HERE</a>
                     </div>
                 </div>
             </div>

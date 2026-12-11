@@ -6,6 +6,11 @@
     <link rel="icon" type="image/png" href="H4F Brandmark.png">
     <link rel="apple-touch-icon" href="H4F Brandmark.png">
     <title>Judge - AI Hack for Freedom V</title>
+    <script>
+        if (window.location.pathname.endsWith('.html')) {
+            window.history.replaceState(null, '', window.location.pathname.slice(0, -5) + window.location.search + window.location.hash);
+        }
+    </script>
     <meta name="robots" content="noindex">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1025,10 +1030,10 @@
             <span></span>
         </div>
         <div class="navbar-content" id="navbarContent">
-            <a href="index.html#top">Home</a>
-            <a href="index.html#info">Build the Future</a>
-            <a href="index.html#press">In the Press</a>
-            <a href="winners.html">Past Winners</a>
+            <a href="/">Home</a>
+            <a href="/#info">Build the Future</a>
+            <a href="/#press">In the Press</a>
+            <a href="/winners">Past Winners</a>
             <a href="#judge-form" class="nav-apply-btn">Judge Here</a>
         </div>
     </nav>
@@ -1085,7 +1090,7 @@
 
                 <p><strong>Every team is led by an activist "captain"</strong> with a genuine need for technology solutions. Judges help decide which projects deliver the most real-world impact.</p>
 
-                <p>See what past teams have built on the <a href="winners.html" class="inline-link">Past Winners page &rarr;</a></p>
+                <p>See what past teams have built on the <a href="/winners" class="inline-link">Past Winners page &rarr;</a></p>
 
                 <h3>Information for Judging Committee</h3>
                 <ul>

@@ -6,6 +6,11 @@
     <link rel="icon" type="image/png" href="H4F Brandmark.png">
     <link rel="apple-touch-icon" href="H4F Brandmark.png">
     <title>Past Winners - AI Hack for Freedom</title>
+    <script>
+        if (window.location.pathname.endsWith('.html')) {
+            window.history.replaceState(null, '', window.location.pathname.slice(0, -5) + window.location.search + window.location.hash);
+        }
+    </script>
     <meta name="description" content="Winning teams and projects from AI Hack for Freedom I, II, III, and IV.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -682,11 +687,11 @@
             <span></span>
         </div>
         <div class="navbar-content" id="navbarContent">
-            <a href="index.html#top">Home</a>
-            <a href="index.html#info">Build the Future</a>
-            <a href="index.html#press">In the Press</a>
-            <a href="winners.html" class="active">Past Winners</a>
-            <a href="apply.html" class="nav-apply-btn">Apply Here</a>
+            <a href="/">Home</a>
+            <a href="/#info">Build the Future</a>
+            <a href="/#press">In the Press</a>
+            <a href="/winners" class="active">Past Winners</a>
+            <a href="/apply" class="nav-apply-btn">Apply Here</a>
         </div>
     </nav>
 

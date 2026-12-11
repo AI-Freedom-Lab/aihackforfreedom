@@ -6,6 +6,11 @@
     <link rel="icon" type="image/png" href="H4F Brandmark.png">
     <link rel="apple-touch-icon" href="H4F Brandmark.png">
     <title>Schedule - AI Hack for Freedom IV</title>
+    <script>
+        if (window.location.pathname.endsWith('.html')) {
+            window.history.replaceState(null, '', window.location.pathname.slice(0, -5) + window.location.search + window.location.hash);
+        }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -640,12 +645,12 @@
             <span></span>
         </div>
         <div class="navbar-content" id="navbarContent">
-            <a href="index.html">Home</a>
-            <a href="index.html#info">Build the Future</a>
-            <a href="index.html#expect">What to Expect</a>
-            <a href="index.html#how-it-works">How It Works</a>
-            <a href="winners.html">Past Winners</a>
-            <a href="apply.html" class="nav-apply-btn">Apply Here</a>
+            <a href="/">Home</a>
+            <a href="/#info">Build the Future</a>
+            <a href="/#expect">What to Expect</a>
+            <a href="/#how-it-works">How It Works</a>
+            <a href="/winners">Past Winners</a>
+            <a href="/apply" class="nav-apply-btn">Apply Here</a>
         </div>
     </nav>
 
