@@ -1,0 +1,114 @@
+/* /judge: overrides on top of form-page.css, plus the judge schedule. */
+
+/* Cascade order: shared styles first, then this page's rules. */
+@import "../global.css";
+@import "../components/sponsor-strip.css";
+@import "../components/afl-lockup.css";
+@import "../form-page.css";
+
+.overview-content .inline-link {
+  color: var(--chartreuse);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 2px solid rgba(196, 217, 60, 0.5);
+  transition: all 0.3s ease;
+}
+
+.overview-content .inline-link:hover {
+  color: var(--white);
+  border-bottom-color: var(--white);
+}
+
+.judge-schedule {
+  border: 2px solid rgba(196, 217, 60, 0.5);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.schedule-row {
+  display: flex;
+  gap: 20px;
+  padding: 16px 20px;
+}
+
+.schedule-row + .schedule-row {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.schedule-time {
+  flex: 0 0 120px;
+  display: flex;
+  flex-direction: column;
+}
+
+.schedule-day {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.schedule-hour {
+  font-family: "Space Grotesk", "Montserrat", sans-serif;
+  font-weight: 700;
+  color: var(--chartreuse);
+}
+
+.schedule-event {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-size: 1rem;
+}
+
+.schedule-event span {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+@media (max-width: 480px) {
+  .schedule-row {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .schedule-time {
+    flex-basis: auto;
+  }
+}
+
+/* Google Form iframe styling */
+.form-iframe {
+  height: 1580px;
+}
+
+@media (max-width: 768px) {
+  .form-iframe {
+    height: 1700px;
+  }
+}
+
+/* Sponsor section */
+.sponsor-section {
+  margin-bottom: 30px;
+  padding-bottom: 25px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+@media (max-width: 480px) {
+  .nav-apply-btn {
+    font-size: 0.8rem !important;
+  }
+
+  .sponsor-section {
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+  }
+
+  .footer p {
+    font-size: 0.85rem;
+  }
+}

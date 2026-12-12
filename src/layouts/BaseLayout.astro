@@ -1,0 +1,68 @@
+---
+// Every page imports its own stylesheet from src/styles/pages/, which
+// @imports global.css first. Importing CSS here instead would let Astro emit
+// it after page styles on nested layouts, breaking the cascade.
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { applyCta, siteLinks, type NavCta, type NavLink } from '../data/nav';
+
+interface Props {
+  title: string;
+  description?: string;
+  canonical?: string;
+  noindex?: boolean;
+  navLinks?: NavLink[];
+  navCta?: NavCta;
+  footerNote: string;
+  footerLockup?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonical,
+  noindex = false,
+  navLinks = siteLinks(),
+  navCta = applyCta,
+  footerNote,
+  footerLockup = true,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/H4F Brandmark.png" />
+    <link rel="apple-touch-icon" href="/H4F Brandmark.png" />
+    <title>{title}</title>
+    {canonical && <link rel="canonical" href={canonical} />}
+    {description && <meta name="description" content={description} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    <script is:inline>
+      // Canonical URLs are extensionless: send /index.html to / and drop
+      // ".html" from other pages without reloading.
+      (function () {
+        var path = window.location.pathname;
+        var rest = window.location.search + window.location.hash;
+        if (/\/index\.html$/i.test(path)) {
+          window.location.replace('/' + rest);
+        } else if (path.endsWith('.html')) {
+          window.history.replaceState(null, '', path.slice(0, -5) + rest);
+        }
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <Nav links={navLinks} cta={navCta} />
+    <slot />
+    <Footer note={footerNote} lockup={footerLockup} />
+  </body>
+</html>

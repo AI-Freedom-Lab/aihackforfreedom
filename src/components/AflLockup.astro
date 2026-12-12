@@ -1,0 +1,22 @@
+---
+// "AI Freedom Lab / at Bitcoin Park" logo lockup.
+import { presenter } from '../data/sponsors';
+
+interface Props {
+  /** Class for the AI Freedom Lab logo image; sizing differs by placement. */
+  logoClass?: string;
+}
+
+const { logoClass } = Astro.props;
+const { aiFreedomLab, bitcoinPark } = presenter;
+---
+
+<div class="afl-lockup">
+  <a href={aiFreedomLab.url} target="_blank" rel="noopener noreferrer">
+    <img src={aiFreedomLab.logo} alt={aiFreedomLab.name} class={logoClass} />
+  </a>
+  <a href={bitcoinPark.url} target="_blank" rel="noopener noreferrer" class="afl-subbrand" aria-label="at Bitcoin Park">
+    <span>at</span>
+    <img src={bitcoinPark.logo} alt={bitcoinPark.name} />
+  </a>
+</div>

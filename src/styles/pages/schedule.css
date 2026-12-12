@@ -1,0 +1,304 @@
+/* /schedule: day-by-day schedule for AI Hack for Freedom IV. */
+
+/* Cascade order: shared styles first, then this page's rules. */
+@import "../global.css";
+@import "../pattern-page.css";
+
+.navbar a.active {
+  color: var(--chartreuse);
+}
+
+.schedule-hero {
+  background: transparent;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  position: relative;
+  padding: 120px 0 60px;
+  overflow: hidden;
+}
+
+.schedule-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.08) 0%,
+    transparent 60%
+  );
+  z-index: 1;
+}
+
+.schedule-header {
+  text-align: center;
+  margin-bottom: 60px;
+  position: relative;
+  z-index: 2;
+  animation: fadeInUp 1s ease-out;
+}
+
+.schedule-header h1 {
+  font-family: "Space Grotesk", "Montserrat", sans-serif;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 700;
+  margin-bottom: 20px;
+  line-height: 1.1;
+  color: var(--navy-blue);
+  letter-spacing: -0.02em;
+}
+
+.schedule-header p {
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  color: var(--navy-blue);
+  max-width: 100%;
+  margin: 0 auto;
+  opacity: 0.9;
+  white-space: nowrap;
+}
+
+.schedule-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1000px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.schedule-day {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  padding: 40px;
+  margin-bottom: 40px;
+  border: 3px solid var(--navy-blue);
+  transition: all 0.3s ease;
+  animation: fadeInUp 1s ease-out;
+  box-shadow:
+    0 8px 32px rgba(30, 58, 95, 0.15),
+    0 2px 8px rgba(30, 58, 95, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.schedule-day::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--lime-green),
+    var(--chartreuse),
+    var(--lime-green)
+  );
+}
+
+.schedule-day:hover {
+  box-shadow:
+    0 16px 48px rgba(30, 58, 95, 0.2),
+    0 4px 16px rgba(30, 58, 95, 0.15);
+  transform: translateY(-5px);
+}
+
+.schedule-day h2 {
+  font-family: "Space Grotesk", "Montserrat", sans-serif;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 700;
+  color: var(--navy-blue);
+  margin-bottom: 30px;
+  letter-spacing: -0.01em;
+}
+
+.schedule-day h2 .date-number {
+  letter-spacing: 0.1em;
+  display: inline-block;
+  background: var(--navy-blue);
+  color: var(--chartreuse);
+  padding: 2px 12px;
+  border-radius: 6px;
+  margin-left: 5px;
+}
+
+/* Venue badge under each day's heading. */
+.schedule-location {
+  display: inline-block;
+  margin-bottom: 20px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  background: var(--navy-blue);
+  color: var(--white);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.schedule-item {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 25px;
+  padding-bottom: 25px;
+  border-bottom: 2px solid rgba(30, 58, 95, 0.1);
+}
+
+.schedule-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+.schedule-time {
+  min-width: 130px;
+  font-weight: 700;
+  color: var(--white);
+  background: var(--lime-green);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  text-align: center;
+  height: fit-content;
+}
+
+.schedule-description {
+  flex: 1;
+  font-size: 1.1rem;
+  color: var(--navy-blue);
+  line-height: 1.6;
+}
+
+.schedule-description strong {
+  color: var(--navy-blue);
+  font-weight: 700;
+}
+
+.footer {
+  z-index: 2;
+}
+
+/* Tablet styles */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 14px 0;
+  }
+
+  .schedule-hero {
+    padding: 90px 0 40px;
+    min-height: auto;
+  }
+
+  .schedule-header h1 {
+    font-size: 2.5rem;
+  }
+
+  .schedule-header p {
+    font-size: 1.1rem;
+  }
+
+  .schedule-day {
+    padding: 28px 22px;
+    margin-bottom: 25px;
+    border-width: 2px;
+  }
+
+  .schedule-day h2 {
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+  }
+
+  .schedule-item {
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+  }
+
+  .schedule-time {
+    min-width: auto;
+    width: fit-content;
+    font-size: 0.85rem;
+    padding: 6px 14px;
+  }
+
+  .schedule-description {
+    font-size: 1rem;
+  }
+}
+
+/* Mobile styles */
+@media (max-width: 480px) {
+  .nav-apply-btn {
+    font-size: 0.8rem !important;
+  }
+
+  .schedule-hero {
+    padding: 75px 0 30px;
+  }
+
+  .schedule-header {
+    margin-bottom: 35px;
+  }
+
+  .schedule-header h1 {
+    font-size: 2rem;
+    margin-bottom: 12px;
+  }
+
+  .schedule-header p {
+    font-size: 1rem;
+  }
+
+  .schedule-day {
+    padding: 22px 18px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+  }
+
+  .schedule-day::before {
+    height: 3px;
+  }
+
+  .schedule-day h2 {
+    font-size: 1.4rem;
+    margin-bottom: 16px;
+  }
+
+  .schedule-day h2 .date-number {
+    padding: 2px 10px;
+    font-size: 1.3rem;
+  }
+
+  .schedule-item {
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+  }
+
+  .schedule-time {
+    font-size: 0.8rem;
+    padding: 5px 12px;
+  }
+
+  .schedule-description {
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+}
+
+/* Extra small screens */
+@media (max-width: 360px) {
+  .schedule-header h1 {
+    font-size: 1.7rem;
+  }
+
+  .schedule-day h2 {
+    font-size: 1.25rem;
+  }
+
+  .schedule-day {
+    padding: 18px 14px;
+  }
+}

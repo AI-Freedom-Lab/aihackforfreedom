@@ -1,0 +1,40 @@
+/* /apply: overrides on top of form-page.css. */
+
+/* Cascade order: shared styles first, then this page's rules. */
+@import "../global.css";
+@import "../components/sponsor-strip.css";
+@import "../components/afl-lockup.css";
+@import "../form-page.css";
+
+/* Google Form iframe styling */
+.form-iframe {
+  height: 1461px;
+}
+
+@media (max-width: 768px) {
+  .form-iframe {
+    height: 1400px;
+  }
+}
+
+/* Sponsor section */
+.sponsor-section {
+  margin-top: 40px;
+  padding-top: 30px;
+  border-top: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+@media (max-width: 480px) {
+  .nav-apply-btn {
+    font-size: 0.8rem !important;
+  }
+
+  .sponsor-section {
+    margin-top: 30px;
+    padding-top: 20px;
+  }
+
+  .footer p {
+    font-size: 0.85rem;
+  }
+}
