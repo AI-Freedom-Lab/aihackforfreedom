@@ -165,15 +165,16 @@ body::before {
   height: 22px;
 }
 
+/* Unlike the other pages, the home footer logo does not brighten on hover:
+   its link carries the (inert) transition instead. */
+.footer-brand a:not(.afl-subbrand) {
+  transition: opacity 0.3s ease;
+}
+
 .footer-logo {
   height: 40px;
   width: auto;
   opacity: 0.9;
-  transition: opacity 0.3s ease;
-}
-
-.footer-logo:hover {
-  opacity: 1;
 }
 
 .sponsor-text {
