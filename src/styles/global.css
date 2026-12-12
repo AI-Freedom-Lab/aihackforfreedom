@@ -73,6 +73,11 @@ body {
   border-radius: 6px;
 }
 
+.navbar a:hover {
+  color: var(--chartreuse);
+  background: rgba(255, 255, 255, 0.1);
+}
+
 .nav-apply-btn {
   background: var(--chartreuse) !important;
   color: var(--navy-blue) !important;
@@ -228,4 +233,17 @@ body {
   .navbar {
     min-height: 60px;
   }
+}
+
+/* Seasonal: when applications close, add class="disabled" to the nav APPLY button
+   (components/Nav.astro, every page). On the home page, also disable .hero-cta and
+   .cta-button (pages/index/hero.css and pages/index/cta.css). */
+.nav-apply-btn.disabled,
+.nav-apply-btn.disabled:hover {
+  background: rgba(196, 217, 60, 0.3) !important;
+  color: rgba(255, 255, 255, 0.75) !important;
+  cursor: not-allowed;
+  user-select: none;
+  transform: none;
+  box-shadow: none;
 }

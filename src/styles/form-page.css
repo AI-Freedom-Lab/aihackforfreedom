@@ -1,6 +1,8 @@
 /*
  * Two-column layout shared by /apply and /judge (FormPageLayout):
  * navy event overview on the left, embedded Google Form on the right.
+ * Imported after components/sponsor-strip.css and components/afl-lockup.css
+ * (see pages/apply.css). Its unscoped .afl-* rules also style the footer lockup.
  */
 
 body {
@@ -66,11 +68,6 @@ body {
     opacity: 1;
     transform: translateX(0);
   }
-}
-
-.navbar a:hover {
-  color: var(--chartreuse);
-  background: rgba(255, 255, 255, 0.1);
 }
 
 .nav-apply-btn {
@@ -444,40 +441,18 @@ body {
 }
 
 .sponsor-line {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   gap: 20px;
   flex-wrap: wrap;
   font-size: 0.95rem;
   color: var(--white);
-  font-weight: 500;
 }
 
 .sponsor-group {
-  display: flex;
-  align-items: center;
   gap: 12px;
-}
-
-.sponsor-item {
-  display: flex;
-  align-items: center;
-}
-
-.sponsor-item a {
-  text-decoration: none;
-  display: inline-block;
-  transition: transform 0.3s ease;
-}
-
-.sponsor-item a:hover {
-  transform: scale(1.05);
 }
 
 .sponsor-logo {
   height: 35px;
-  width: auto;
   opacity: 0.9;
   transition: opacity 0.3s ease;
 }
@@ -490,78 +465,33 @@ body {
   opacity: 1;
 }
 
-.sponsor-logo.inverted {
-  filter: brightness(0) invert(1);
-}
-
 .afl-lockup {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
   gap: 5px;
-}
-
-.afl-lockup > a {
-  display: inline-flex;
-  align-items: center;
-  text-decoration: none;
 }
 
 .afl-subbrand {
   display: inline-flex !important;
-  align-items: center;
-  gap: 6px;
-  text-decoration: none;
   opacity: 0.9;
   transition:
     opacity 0.3s ease,
     transform 0.3s ease;
 }
 
-.afl-subbrand:hover {
-  opacity: 1;
-}
-
 .afl-subbrand span {
-  font-family: "Montserrat", "Helvetica Neue", Arial, sans-serif;
   font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
   color: rgba(255, 255, 255, 0.9);
-  line-height: 1;
-  transform: translateY(1px);
 }
 
 .afl-subbrand img {
   height: 18px;
-  width: auto;
-  display: block;
-}
-
-.footer .afl-lockup {
-  gap: 8px;
-}
-
-.footer .afl-subbrand span {
-  font-size: 0.9rem;
-}
-
-.footer .afl-subbrand img {
-  height: 22px;
 }
 
 .sponsor-text {
   font-size: 0.85rem;
   color: rgba(255, 255, 255, 0.8);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  font-weight: 600;
 }
 
 .footer-logo {
-  height: 40px;
-  width: auto;
-  opacity: 0.9;
   transition: opacity 0.3s ease;
 }
 

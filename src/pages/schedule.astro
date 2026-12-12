@@ -32,7 +32,7 @@ const navLinks = [
               <h2>
                 {day.weekday}, {day.month} <span class="date-number">{day.day}</span>
               </h2>
-              <p style="color: var(--white); background: var(--navy-blue); font-size: 1rem; margin-bottom: 20px; font-weight: 600; padding: 8px 16px; border-radius: 6px; display: inline-block;">
+              <p class="schedule-location">
                 {day.location}
               </p>
               {day.items.map((item) => (

@@ -2,6 +2,8 @@
 
 /* Cascade order: shared styles first, then this page's rules. */
 @import "../global.css";
+@import "../components/sponsor-strip.css";
+@import "../components/afl-lockup.css";
 @import "../form-page.css";
 
 .overview-content .inline-link {

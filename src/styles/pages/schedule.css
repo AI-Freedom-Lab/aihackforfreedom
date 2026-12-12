@@ -2,62 +2,10 @@
 
 /* Cascade order: shared styles first, then this page's rules. */
 @import "../global.css";
-
-html {
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  overflow-x: hidden;
-}
-
-body {
-  background: var(--primary-orange);
-  position: relative;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-image: url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Ctext x='10' y='30' font-family='monospace' font-size='18' fill='%231E3A5F' opacity='0.12'%3E%7B%7D%3C/text%3E%3Ctext x='60' y='80' font-family='monospace' font-size='18' fill='%237CB342' opacity='0.15'%3E%7B%7D%3C/text%3E%3Ctext x='140' y='50' font-family='monospace' font-size='18' fill='%231E3A5F' opacity='0.12'%3E%7B%7D%3C/text%3E%3Cpath d='M30 100 L45 85 L45 95 L60 95 L60 105 L45 105 L45 115 Z' fill='%231E3A5F' opacity='0.1'/%3E%3Cpath d='M150 150 L165 135 L165 145 L180 145 L180 155 L165 155 L165 165 Z' fill='%237CB342' opacity='0.12'/%3E%3Crect x='80' y='120' width='40' height='20' rx='4' fill='none' stroke='%231E3A5F' stroke-width='2' opacity='0.1'/%3E%3Ctext x='88' y='134' font-family='sans-serif' font-size='10' font-weight='bold' fill='%231E3A5F' opacity='0.12'%3EDel%3C/text%3E%3Crect x='10' y='160' width='40' height='20' rx='4' fill='none' stroke='%237CB342' stroke-width='2' opacity='0.12'/%3E%3Ctext x='16' y='174' font-family='sans-serif' font-size='10' font-weight='bold' fill='%237CB342' opacity='0.15'%3ECtrl%3C/text%3E%3C/svg%3E");
-  background-size: 200px 200px;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.container {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 0 30px;
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.navbar a:hover {
-  color: var(--chartreuse);
-  background: rgba(255, 255, 255, 0.1);
-}
+@import "../pattern-page.css";
 
 .navbar a.active {
   color: var(--chartreuse);
-}
-
-.nav-apply-btn.disabled,
-.nav-apply-btn.disabled:hover {
-  background: rgba(196, 217, 60, 0.3) !important;
-  color: rgba(255, 255, 255, 0.75) !important;
-  cursor: not-allowed;
-  user-select: none;
-  transform: none;
-  box-shadow: none;
 }
 
 .schedule-hero {
@@ -85,17 +33,6 @@ body::before {
     transparent 60%
   );
   z-index: 1;
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 .schedule-header {
@@ -189,6 +126,18 @@ body::before {
   margin-left: 5px;
 }
 
+/* Venue badge under each day's heading. */
+.schedule-location {
+  display: inline-block;
+  margin-bottom: 20px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  background: var(--navy-blue);
+  color: var(--white);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
 .schedule-item {
   display: flex;
   gap: 30px;
@@ -228,22 +177,13 @@ body::before {
 }
 
 .footer {
-  position: relative;
   z-index: 2;
-}
-
-.footer p {
-  font-size: clamp(0.85rem, 2vw, 1rem);
 }
 
 /* Tablet styles */
 @media (max-width: 768px) {
   .navbar {
     padding: 14px 0;
-  }
-
-  .container {
-    padding: 0 20px;
   }
 
   .schedule-hero {
@@ -287,24 +227,12 @@ body::before {
   .schedule-description {
     font-size: 1rem;
   }
-
-  .footer {
-    padding: 30px 0;
-  }
-
-  .footer p {
-    font-size: 0.9rem;
-  }
 }
 
 /* Mobile styles */
 @media (max-width: 480px) {
   .nav-apply-btn {
     font-size: 0.8rem !important;
-  }
-
-  .container {
-    padding: 0 16px;
   }
 
   .schedule-hero {
@@ -357,15 +285,6 @@ body::before {
   .schedule-description {
     font-size: 0.95rem;
     line-height: 1.5;
-  }
-
-  .footer {
-    padding: 24px 0;
-  }
-
-  .footer p {
-    font-size: 0.85rem;
-    padding: 0 16px;
   }
 }
 

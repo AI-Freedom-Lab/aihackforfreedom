@@ -18,13 +18,13 @@ import { applyCta, siteLinks } from '../data/nav';
     <div class="hero-content">
       <img src="/H4F Brandmark.png" alt="AI Hack for Freedom" class="hero-brandmark" />
       <h1>{event.name.toUpperCase()}</h1>
-      <p style="font-size: clamp(1rem, 3vw, 2rem); margin-bottom: clamp(8px, 1.5vh, 12px); font-weight: 600;">
+      <p class="hero-city">
         {event.city}
       </p>
-      <p style="font-size: clamp(1rem, 3vw, 2rem); margin-bottom: clamp(12px, 2vh, 18px); font-weight: 600;">
+      <p class="hero-dates">
         {event.dates}
       </p>
-      <div style="margin-bottom: clamp(10px, 2vh, 20px);">
+      <div class="hero-cta-wrap">
         <a href={applyCta.href} class="hero-cta">APPLY HERE</a>
       </div>
     </div>
@@ -66,7 +66,7 @@ import { applyCta, siteLinks } from '../data/nav';
   <div class="section-wrapper" id="how-it-works">
     <div class="container">
       <div class="info-content">
-        <h2 style="text-align: center; margin-bottom: 10px;">HOW IT WORKS</h2>
+        <h2 class="section-title-centered">HOW IT WORKS</h2>
         <div class="how-it-works-grid">
           <div class="how-it-works-card">
             <h3>Activist-Led Innovation</h3>
@@ -111,7 +111,7 @@ import { applyCta, siteLinks } from '../data/nav';
             {event.name} is coming to {event.city} on {event.dates}.<br />Apply now to join developers and activists
             building freedom tech.
           </p>
-          <div style="margin-bottom: clamp(5px, 1vh, 10px);">
+          <div class="cta-button-wrap">
             <a href={applyCta.href} class="cta-button">APPLY HERE</a>
           </div>
         </div>

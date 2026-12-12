@@ -2,17 +2,9 @@
 
 /* Cascade order: shared styles first, then this page's rules. */
 @import "../global.css";
+@import "../components/sponsor-strip.css";
+@import "../components/afl-lockup.css";
 @import "../form-page.css";
-
-.nav-apply-btn.disabled,
-.nav-apply-btn.disabled:hover {
-  background: rgba(196, 217, 60, 0.3) !important;
-  color: rgba(255, 255, 255, 0.75) !important;
-  cursor: not-allowed;
-  user-select: none;
-  transform: none;
-  box-shadow: none;
-}
 
 /* Google Form iframe styling */
 .form-iframe {

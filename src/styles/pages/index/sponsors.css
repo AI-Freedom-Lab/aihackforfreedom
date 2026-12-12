@@ -1,0 +1,151 @@
+/*
+ * Home hero sponsor strip: sizes and colours on top of components/sponsor-strip.css
+ * and components/afl-lockup.css. The unscoped .afl-subbrand rules also reach the
+ * footer lockup (its opacity and transition come from here).
+ */
+
+.sponsor-section {
+  position: relative;
+  left: 0;
+  transform: none;
+  z-index: 3;
+  text-align: center;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+  width: 100%;
+  max-width: 1400px;
+  padding: 0 30px;
+  margin-top: auto;
+}
+
+.sponsor-line {
+  column-gap: 30px;
+  font-size: 1.1rem;
+  color: var(--navy-blue);
+}
+
+.sponsor-group {
+  gap: 15px;
+}
+
+.sponsor-item {
+  gap: 15px;
+}
+
+.sponsor-logo {
+  height: clamp(35px, 4vw, 45px);
+  opacity: 1;
+}
+
+.sponsor-logo.sponsor-logo-dci {
+  height: clamp(46px, 5.2vw, 58px);
+}
+
+.sponsor-logo-afl {
+  height: clamp(24px, 2.4vw, 30px);
+}
+
+.afl-lockup {
+  gap: 5px;
+}
+
+.afl-subbrand {
+  display: inline-flex !important;
+  opacity: 0.92;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.afl-subbrand span {
+  font-size: clamp(0.7rem, 1vw, 0.82rem);
+  color: var(--white);
+}
+
+.afl-subbrand img {
+  height: clamp(16px, 1.5vw, 19px);
+}
+
+.sponsor-text {
+  font-size: clamp(0.85rem, 1.5vw, 0.95rem);
+  color: var(--navy-blue);
+  opacity: 0.9;
+  white-space: nowrap;
+}
+
+@media (max-width: 1280px) {
+  .sponsor-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sponsor-section {
+    margin-top: 30px;
+    padding: 20px;
+  }
+
+  .sponsor-line {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .sponsor-logo.sponsor-logo-afl {
+    height: 24px;
+  }
+
+  .afl-subbrand img {
+    height: 15px;
+  }
+
+  .afl-subbrand span {
+    font-size: 0.7rem;
+  }
+
+  .sponsor-logo {
+    height: 38px;
+  }
+
+  .sponsor-logo.sponsor-logo-dci {
+    height: 49px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sponsor-section {
+    margin-top: 25px;
+    padding: 16px;
+  }
+
+  .sponsor-line {
+    gap: 14px;
+  }
+
+  .sponsor-logo {
+    height: 32px;
+  }
+
+  .sponsor-logo.sponsor-logo-dci {
+    height: 42px;
+  }
+
+  .sponsor-logo.sponsor-logo-afl {
+    height: 20px;
+  }
+
+  .afl-subbrand img {
+    height: 13px;
+  }
+
+  .afl-subbrand span {
+    font-size: 0.65rem;
+  }
+
+  .sponsor-text {
+    font-size: 0.8rem;
+  }
+}
