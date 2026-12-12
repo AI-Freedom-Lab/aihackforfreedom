@@ -1,0 +1,35 @@
+---
+// "Presented By / Supported By" logo strip.
+import AflLockup from './AflLockup.astro';
+import { supporters } from '../data/sponsors';
+
+interface Props {
+  /** Extra class for the AI Freedom Lab logo, e.g. the home hero's larger size. */
+  aflLogoClass?: string;
+}
+
+const { aflLogoClass } = Astro.props;
+---
+
+<div class="sponsor-section">
+  <div class="sponsor-line">
+    <div class="sponsor-group">
+      <span class="sponsor-text">Presented By:</span>
+      <div class="sponsor-item">
+        <AflLockup logoClass={['sponsor-logo', aflLogoClass].filter(Boolean).join(' ')} />
+      </div>
+    </div>
+    <div class="sponsor-group">
+      <span class="sponsor-text">Supported By:</span>
+      {
+        supporters.map((sponsor) => (
+          <div class="sponsor-item">
+            <a href={sponsor.url} target="_blank" rel="noopener noreferrer">
+              <img src={sponsor.logo} alt={sponsor.name} class:list={['sponsor-logo', sponsor.logoClass, { inverted: sponsor.inverted }]} />
+            </a>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</div>

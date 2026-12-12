@@ -1,0 +1,234 @@
+/* Press Section */
+.press-section {
+  background: transparent;
+  padding: 50px 0;
+  position: relative;
+}
+
+.press-carousel {
+  position: relative;
+  max-width: 1400px;
+  margin: 40px auto 0;
+}
+
+.press-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  background: rgba(30, 58, 95, 0.55);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: all 0.25s ease;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.press-arrow:hover {
+  opacity: 1;
+  background: var(--lime-green);
+  border-color: var(--lime-green);
+  color: var(--navy-blue);
+}
+
+.press-arrow:disabled {
+  opacity: 0.2;
+  cursor: default;
+}
+
+.press-arrow-left {
+  left: -6px;
+}
+
+.press-arrow-right {
+  right: -6px;
+}
+
+.press-grid {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 20px;
+  scroll-behavior: smooth;
+  padding: 10px 20px 20px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--lime-green) rgba(255, 255, 255, 0.2);
+}
+
+.press-grid::-webkit-scrollbar {
+  height: 8px;
+}
+
+.press-grid::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+
+.press-grid::-webkit-scrollbar-thumb {
+  background: var(--lime-green);
+  border-radius: 4px;
+}
+
+.press-card {
+  background: rgba(255, 255, 255, 0.97);
+  border-radius: 12px;
+  padding: 24px 26px;
+  border: 2px solid var(--navy-blue);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow:
+    0 6px 24px rgba(30, 58, 95, 0.12),
+    0 2px 6px rgba(30, 58, 95, 0.08);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  text-decoration: none;
+  display: block;
+  flex: 0 0 320px;
+  scroll-snap-align: start;
+}
+
+.press-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, var(--lime-green), var(--chartreuse));
+  transition: width 0.3s ease;
+}
+
+.press-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(124, 179, 66, 0.05) 0%,
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.press-card:hover {
+  box-shadow:
+    0 20px 50px rgba(30, 58, 95, 0.2),
+    0 8px 20px rgba(124, 179, 66, 0.12);
+  transform: translateY(-10px) scale(1.02);
+  border-color: var(--lime-green);
+}
+
+.press-card:hover::before {
+  width: 6px;
+}
+
+.press-card:hover::after {
+  opacity: 1;
+}
+
+.press-source {
+  font-family: "Space Grotesk", "Montserrat", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--lime-green);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.press-title {
+  font-family: "Space Grotesk", "Montserrat", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy-blue);
+  line-height: 1.4;
+  margin: 0;
+  transition: color 0.3s ease;
+}
+
+.press-card:hover .press-title {
+  color: var(--lime-green);
+}
+
+@media (max-width: 1024px) {
+  .press-grid {
+    gap: 16px;
+  }
+
+  .press-card {
+    flex: 0 0 290px;
+  }
+}
+
+@media (max-width: 768px) {
+  .press-carousel {
+    margin-top: 24px;
+  }
+
+  .press-grid {
+    gap: 14px;
+  }
+
+  .press-card {
+    flex: 0 0 260px;
+    padding: 18px 20px;
+  }
+
+  .press-title {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .press-section {
+    padding: 35px 0;
+  }
+
+  .press-arrow {
+    display: none;
+  }
+
+  .press-carousel {
+    margin-top: 20px;
+  }
+
+  .press-grid {
+    gap: 12px;
+    padding: 10px 16px 16px;
+  }
+
+  .press-card {
+    flex: 0 0 240px;
+    padding: 16px 16px;
+    border-radius: 10px;
+  }
+
+  .press-card::before {
+    width: 3px;
+  }
+
+  .press-source {
+    font-size: 0.7rem;
+    margin-bottom: 6px;
+  }
+
+  .press-title {
+    font-size: 0.9rem;
+  }
+}

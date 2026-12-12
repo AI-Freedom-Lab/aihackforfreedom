@@ -1,0 +1,28 @@
+---
+import WinnerCard from './WinnerCard.astro';
+import type { PastEvent } from '../data/winners';
+
+interface Props {
+  event: PastEvent;
+}
+
+const { event } = Astro.props;
+---
+
+<section class="event-section" id={event.id}>
+  <div class="container">
+    <div class="event-header">
+      <div>
+        <span class="event-label">AI Hack for Freedom {event.edition}</span>
+        <h2>{event.city}</h2>
+        <div class="event-meta">{event.month} &middot; {event.teams} teams &middot; Prizes paid in Bitcoin</div>
+      </div>
+      <a href={event.announcementUrl} target="_blank" rel="noopener noreferrer" class="event-source">
+        Read the HRF announcement &rarr;
+      </a>
+    </div>
+    <div class="winners-grid">
+      {event.winners.map((winner) => <WinnerCard winner={winner} />)}
+    </div>
+  </div>
+</section>

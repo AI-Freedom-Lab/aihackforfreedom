@@ -1,0 +1,24 @@
+---
+import AflLockup from './AflLockup.astro';
+
+interface Props {
+  note: string;
+  /** Show the AI Freedom Lab lockup above the note. */
+  lockup?: boolean;
+}
+
+const { note, lockup = true } = Astro.props;
+---
+
+<footer class="footer">
+  <div class="container">
+    {
+      lockup && (
+        <div class="footer-brand">
+          <AflLockup logoClass="footer-logo" />
+        </div>
+      )
+    }
+    <p>{note}</p>
+  </div>
+</footer>

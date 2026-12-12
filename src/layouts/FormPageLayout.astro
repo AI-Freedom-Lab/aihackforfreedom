@@ -1,0 +1,85 @@
+---
+// Two-column page used by /apply and /judge: event overview on the left
+// (page content goes in the default slot), embedded Google Form on the right.
+import BaseLayout from './BaseLayout.astro';
+import { event } from '../data/event';
+import { siteLinks } from '../data/nav';
+
+interface Props {
+  title: string;
+  noindex?: boolean;
+  navCtaLabel: string;
+  form: {
+    id: string;
+    heading: string;
+    intro: string;
+    embedUrl: string;
+    url: string;
+    title: string;
+  };
+}
+
+const { title, noindex, navCtaLabel, form } = Astro.props;
+---
+
+<BaseLayout
+  title={title}
+  noindex={noindex}
+  navLinks={siteLinks()}
+  navCta={{ label: navCtaLabel, href: `#${form.id}` }}
+  footerNote="Rules for the hackathon are subject to change. Please check back for the most up-to-date version."
+>
+  <div class="application-container">
+    <div class="overview-section">
+      <div class="floating-circle floating-circle-1"></div>
+      <div class="floating-circle floating-circle-2"></div>
+
+      <div class="overview-content">
+        <h1>{event.name.toUpperCase()}</h1>
+        <slot />
+      </div>
+    </div>
+
+    <div class="form-section" id={form.id}>
+      <div class="form-container">
+        <h2>{form.heading}</h2>
+        <p>{form.intro}</p>
+
+        <iframe
+          src={form.embedUrl}
+          class="form-iframe"
+          title={form.title}
+          width="640"
+          frameborder="0"
+          marginheight="0"
+          marginwidth="0">Loading…</iframe
+        >
+        <p class="form-fallback">
+          Trouble loading the form? <a href={form.url} target="_blank" rel="noopener noreferrer">Open it in a new tab</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  // Smooth-scroll in-page links (the nav CTA jumps to the form).
+  document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', (e) => {
+      e.preventDefault();
+      const href = anchor.getAttribute('href') ?? '';
+      const target = href.length > 1 ? document.querySelector(href) : null;
+      target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // Parallax: the decorative circles drift as the page scrolls.
+  const circles = document.querySelectorAll<HTMLElement>('.floating-circle');
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    circles.forEach((circle, index) => {
+      const speed = 0.5 + index * 0.2;
+      circle.style.transform = `translateY(${scrolled * speed}px)`;
+    });
+  });
+</script>

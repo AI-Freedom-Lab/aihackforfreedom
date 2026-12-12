@@ -1,0 +1,47 @@
+---
+import type { NavCta, NavLink } from '../data/nav';
+
+interface Props {
+  links: NavLink[];
+  cta: NavCta;
+}
+
+const { links, cta } = Astro.props;
+---
+
+<nav class="navbar">
+  <div class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+  <div class="navbar-content" id="navbarContent">
+    {links.map((link) => <a href={link.href} class={link.active ? 'active' : undefined}>{link.label}</a>)}
+    <a href={cta.href} class="nav-apply-btn">{cta.label}</a>
+  </div>
+</nav>
+
+<script>
+  // Mobile menu: toggle on the hamburger, close on a link click or a click outside.
+  const navbar = document.querySelector<HTMLElement>('.navbar');
+  const hamburger = document.getElementById('hamburger');
+  const navbarContent = document.getElementById('navbarContent');
+
+  if (navbar && hamburger && navbarContent) {
+    const close = () => {
+      hamburger.classList.remove('active');
+      navbarContent.classList.remove('active');
+    };
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      navbarContent.classList.toggle('active');
+    });
+
+    navbarContent.querySelectorAll('a').forEach((link) => link.addEventListener('click', close));
+
+    document.addEventListener('click', (event) => {
+      if (!navbar.contains(event.target as Node) && navbarContent.classList.contains('active')) close();
+    });
+  }
+</script>

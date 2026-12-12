@@ -1,0 +1,59 @@
+---
+import '../styles/components/press-carousel.css';
+import { press } from '../data/press';
+---
+
+<div class="press-section" id="press">
+  <div class="container">
+    <div class="info-content">
+      <h2 style="text-align: center; margin-bottom: 10px;">IN THE PRESS</h2>
+      <div class="press-carousel">
+        <button class="press-arrow press-arrow-left" aria-label="Scroll press stories left" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <button class="press-arrow press-arrow-right" aria-label="Scroll press stories right" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+        <div class="press-grid">
+          {
+            press.map((story) => (
+              <a href={story.url} target="_blank" rel="noopener noreferrer" class="press-card">
+                <span class="press-source">{story.source}</span>
+                <h3 class="press-title">{story.title}</h3>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Arrow buttons scroll one card at a time and disable at either end.
+  const grid = document.querySelector<HTMLElement>('.press-grid');
+  const left = document.querySelector<HTMLButtonElement>('.press-arrow-left');
+  const right = document.querySelector<HTMLButtonElement>('.press-arrow-right');
+
+  if (grid && left && right) {
+    const step = () => {
+      const card = grid.querySelector<HTMLElement>('.press-card');
+      if (!card) return 320;
+      const styles = getComputedStyle(grid);
+      const gap = parseInt(styles.columnGap || styles.gap, 10) || 20;
+      return card.offsetWidth + gap;
+    };
+
+    const updateArrows = () => {
+      const maxScroll = grid.scrollWidth - grid.clientWidth;
+      left.disabled = grid.scrollLeft <= 2;
+      right.disabled = grid.scrollLeft >= maxScroll - 2;
+    };
+
+    left.addEventListener('click', () => grid.scrollBy({ left: -step(), behavior: 'smooth' }));
+    right.addEventListener('click', () => grid.scrollBy({ left: step(), behavior: 'smooth' }));
+    grid.addEventListener('scroll', updateArrows, { passive: true });
+    window.addEventListener('resize', updateArrows);
+    updateArrows();
+  }
+</script>
