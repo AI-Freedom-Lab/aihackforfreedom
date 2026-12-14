@@ -1,50 +1,31 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/pages/schedule.css';
+import PageHero from '../components/PageHero.astro';
+import ScheduleList from '../components/ScheduleList.astro';
+import Section from '../components/Section.astro';
 import { schedule, scheduleIntro } from '../data/schedule';
-
-const navLinks = [
-  { label: 'Home', href: '/' },
-  { label: 'Build the Future', href: '/#info' },
-  { label: 'What to Expect', href: '/#expect' },
-  { label: 'How It Works', href: '/#how-it-works' },
-  { label: 'Past Winners', href: '/winners' },
-];
 ---
 
 <BaseLayout
   title="Schedule - AI Hack for Freedom IV"
-  navLinks={navLinks}
   footerNote="Schedule is subject to change. Please check back for the most up-to-date version."
-  footerLockup={false}
 >
-  <div class="schedule-hero">
-    <div class="container">
-      <div class="schedule-header">
-        <h1>SCHEDULE</h1>
-        <p>{scheduleIntro}</p>
-      </div>
+  <PageHero title="SCHEDULE" intro={scheduleIntro} />
 
-      <div class="schedule-content">
-        {
-          schedule.map((day) => (
-            <div class="schedule-day">
-              <h2>
-                {day.weekday}, {day.month} <span class="date-number">{day.day}</span>
-              </h2>
-              <p class="schedule-location">
-                {day.location}
-              </p>
-              {day.items.map((item) => (
-                <div class="schedule-item">
-                  <div class="schedule-time">{item.time}</div>
-                  <div class="schedule-description" set:html={item.html} />
-                </div>
-              ))}
-            </div>
-          ))
-        }
-      </div>
+  <Section>
+    <div class="days stack">
+      {
+        schedule.map((day) => (
+          <article class="card">
+            <h2>
+              {day.weekday}, {day.month} <span class="date-chip">{day.day}</span>
+            </h2>
+            <span class="pill">{day.location}</span>
+            <ScheduleList items={day.items} />
+          </article>
+        ))
+      }
     </div>
-  </div>
+  </Section>
 </BaseLayout>

@@ -1,0 +1,120 @@
+/*
+ * /apply and /judge (layouts/FormPageLayout.astro): event overview on a navy
+ * surface beside the embedded Google Form; stacked below 1024px.
+ */
+
+@import "../site.css";
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: calc(100vh - var(--nav-h));
+}
+
+.split > * {
+  padding: clamp(28px, 5vw, 60px) clamp(16px, 4vw, 50px);
+}
+
+.split-inner {
+  max-width: 600px;
+  margin-inline: auto;
+  animation: rise 0.8s ease-out;
+}
+
+@media (max-width: 1024px) {
+  .split {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+}
+
+.overview h1 {
+  margin-bottom: 20px;
+}
+
+.overview h3 {
+  margin: 35px 0 15px;
+  color: var(--lime);
+}
+
+.overview p,
+.overview li {
+  font-size: clamp(0.9rem, 1.4vw, 1.05rem);
+  line-height: 1.7;
+}
+
+.overview p,
+.overview ul {
+  margin-bottom: 20px;
+}
+
+/* Bullet lists in the page copy (the judge timetable is an <ol>). */
+.overview ul {
+  list-style: none;
+}
+
+.overview ul li {
+  position: relative;
+  margin-bottom: 12px;
+  padding-left: 30px;
+}
+
+.overview ul li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: var(--chartreuse);
+  font-weight: 700;
+}
+
+.event-date {
+  margin-bottom: 30px;
+}
+
+.event-date h2 {
+  margin-bottom: 4px;
+  color: var(--chartreuse);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+.overview .event-date p {
+  margin: 0;
+  opacity: 0.9;
+}
+
+.overview .backers {
+  margin-top: 40px;
+  padding-top: 30px;
+  border-top: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.form-pane {
+  background: var(--white);
+}
+
+.form-pane h2 + p {
+  margin: 20px 0 30px;
+  opacity: 0.8;
+}
+
+/* Heights come from the page (--form-h, --form-h-narrow): Google Forms
+   cannot size their own iframe. */
+.form-iframe {
+  display: block;
+  width: 100%;
+  height: var(--form-h);
+  border: 0;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+@media (max-width: 768px) {
+  .form-iframe {
+    height: var(--form-h-narrow, var(--form-h));
+  }
+}
+
+.form-fallback {
+  margin-top: 16px;
+  font-size: 0.9rem;
+}

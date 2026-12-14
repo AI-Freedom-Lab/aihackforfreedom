@@ -1,0 +1,9 @@
+/*
+ * Shared styles, in cascade order. Each page's stylesheet in pages/ imports
+ * this first and then adds its own layout. (Importing CSS from layouts or
+ * components instead would let Astro emit it after the page's rules.)
+ */
+
+@import "./global.css";
+@import "./ui.css";
+@import "./chrome.css";

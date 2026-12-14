@@ -1,20 +1,16 @@
 ---
 import FormPageLayout from '../layouts/FormPageLayout.astro';
-import '../styles/pages/judge.css';
-import SponsorStrip from '../components/SponsorStrip.astro';
+import '../styles/pages/form.css';
+import ScheduleList from '../components/ScheduleList.astro';
 import { event } from '../data/event';
+import type { ScheduleItem } from '../data/schedule';
 
-const judgeSchedule = [
-  { day: 'Wed 3/24', time: '12:00 PM', event: 'Judges arrive' },
-  {
-    day: 'Wed 3/24',
-    time: '12:30 – 1:00 PM',
-    event: 'Judging Orientation',
-    detail: 'Prep meeting for judges, led by Alex Lewin',
-  },
-  { day: 'Wed 3/24', time: '1:00 – 2:30 PM', event: 'Team pitches', detail: 'Final team demos, ~7 minutes per team' },
-  { day: 'Wed 3/24', time: '2:30 PM', event: 'Judges convene', detail: 'Deliberation against the published criteria' },
-  { day: 'Wed 3/24', time: '3:00 PM', event: 'Winners announced + closing', detail: 'Led by Alex Lewin' },
+const judgeSchedule: readonly ScheduleItem[] = [
+  { time: '12:00 PM', html: 'Judges arrive.' },
+  { time: '12:30 – 1:00 PM', html: '<strong>Judging orientation</strong>: prep meeting for judges, led by Alex Lewin.' },
+  { time: '1:00 – 2:30 PM', html: '<strong>Team pitches</strong>: final team demos, ~7 minutes per team.' },
+  { time: '2:30 PM', html: '<strong>Judges convene</strong>: deliberation against the published criteria.' },
+  { time: '3:00 PM', html: '<strong>Winners announced</strong> + closing, led by Alex Lewin.' },
 ];
 ---
 
@@ -23,23 +19,13 @@ const judgeSchedule = [
   noindex
   navCtaLabel="Judge Here"
   form={{
+    ...event.judgeForm,
     id: 'judge-form',
     heading: 'Become a Judge',
     intro: `Interested in judging ${event.name}? Fill out the form below to let us know. We will follow up with a confirmation and additional details closer to the event.`,
-    embedUrl: event.judgeForm.embedUrl,
-    url: event.judgeForm.url,
     title: `${event.name} judge intake form`,
   }}
 >
-  <SponsorStrip />
-
-  <div class="date-highlight">
-    <div class="date-info">
-      <h2>{event.dates}</h2>
-      <p>{event.city}</p>
-    </div>
-  </div>
-
   <h3>What is AI Hack for Freedom?</h3>
   <p>
     An intensive hackathon where developers and innovators build solutions that advance freedom, privacy, and
@@ -51,7 +37,7 @@ const judgeSchedule = [
     decide which projects deliver the most real-world impact.
   </p>
 
-  <p>See what past teams have built on the <a href="/winners" class="inline-link">Past Winners page &rarr;</a></p>
+  <p>See what past teams have built on the <a href="/winners" class="link">Past Winners page &rarr;</a></p>
 
   <h3>Information for Judging Committee</h3>
   <ul>
@@ -62,25 +48,11 @@ const judgeSchedule = [
       Judges need to commit to being present on Wednesday, March 24th, from 12:00 &ndash; 3:30 PM. However, you're
       welcome to come and observe as much of the hackathon as you wish
     </li>
-    <li>Questions? Email <a href="mailto:alex@finite.computer" class="inline-link">alex@finite.computer</a></li>
+    <li>Questions? Email <a href="mailto:alex@finite.computer" class="link">alex@finite.computer</a></li>
   </ul>
 
-  <h3>Judge Schedule</h3>
-  <div class="judge-schedule">
-    {
-      judgeSchedule.map((row) => (
-        <div class="schedule-row">
-          <div class="schedule-time">
-            <span class="schedule-day">{row.day}</span>
-            <span class="schedule-hour">{row.time}</span>
-          </div>
-          {row.detail ? (
-            <div class="schedule-event"><strong>{row.event}</strong><span>{row.detail}</span></div>
-          ) : (
-            <div class="schedule-event">{row.event}</div>
-          )}
-        </div>
-      ))
-    }
+  <h3>Judge Schedule: Wednesday, March 24</h3>
+  <div class="panel">
+    <ScheduleList items={judgeSchedule} />
   </div>
 </FormPageLayout>

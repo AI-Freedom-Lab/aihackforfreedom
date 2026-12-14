@@ -1,4 +1,5 @@
 ---
+import Button from './Button.astro';
 import { placeLabel, type Winner } from '../data/winners';
 
 interface Props {
@@ -8,18 +9,18 @@ interface Props {
 const { winner } = Astro.props;
 ---
 
-<article class:list={['winner-card', winner.place]}>
-  <div class="place"><span class="place-badge">{placeLabel[winner.place]}</span></div>
+<article class:list={['card', 'winner', winner.place]}>
+  <span class="pill">{placeLabel[winner.place]}</span>
   <h3>{winner.project}</h3>
-  {winner.renamed && <span class="renamed">{winner.renamed}</span>}
+  {winner.renamed && <span class="pill pill--soft">{winner.renamed}</span>}
   <div class="captain">{winner.captainLabel}: {winner.captain}</div>
   <div class="captain-role">{winner.captainRole}</div>
   <p class="description">{winner.description}</p>
   {
     winner.link && (
-      <a href={winner.link.href} target="_blank" rel="noopener noreferrer" class="project-link">
+      <Button href={winner.link.href} variant="navy" external>
         {winner.link.label} &rarr;
-      </a>
+      </Button>
     )
   }
 </article>

@@ -1,5 +1,6 @@
 // Schedule for AI Hack for Freedom IV (San Francisco, December 2026), shown at /schedule.
 // `html` is trusted, hand-written markup (only <strong> is used).
+// components/ScheduleList.astro renders the rows here and on /judge.
 
 export interface ScheduleItem {
   time: string;

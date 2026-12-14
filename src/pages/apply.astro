@@ -1,7 +1,6 @@
 ---
 import FormPageLayout from '../layouts/FormPageLayout.astro';
-import '../styles/pages/apply.css';
-import SponsorStrip from '../components/SponsorStrip.astro';
+import '../styles/pages/form.css';
 import { event } from '../data/event';
 ---
 
@@ -9,21 +8,13 @@ import { event } from '../data/event';
   title={`Apply - ${event.name}`}
   navCtaLabel="Apply Here"
   form={{
+    ...event.applyForm,
     id: 'apply-form',
     heading: 'Apply Now',
     intro: `Ready to build the future of freedom technology? Join us in ${event.city} on ${event.dates}. Fill out the form below to apply.`,
-    embedUrl: event.applyForm.embedUrl,
-    url: event.applyForm.url,
     title: `${event.name} application form`,
   }}
 >
-  <div class="date-highlight">
-    <div class="date-info">
-      <h2>{event.dates}</h2>
-      <p>AI Freedom Lab at Bitcoin Park • {event.city}</p>
-    </div>
-  </div>
-
   <h3>What is AI Hack for Freedom?</h3>
   <p>
     An intensive weekend hackathon where developers and innovators build solutions that advance freedom, privacy, and
@@ -42,6 +33,4 @@ import { event } from '../data/event';
     <li>Connect with the freedom tech community</li>
     <li>Compete for prizes and recognition</li>
   </ul>
-
-  <SponsorStrip />
 </FormPageLayout>

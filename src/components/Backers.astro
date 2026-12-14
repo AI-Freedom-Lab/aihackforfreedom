@@ -1,0 +1,28 @@
+---
+// "Presented By / Supported By" logo strip. Class names avoid "sponsor" and
+// "ad": ad blockers hide elements with names like .sponsor-text.
+import AflLockup from './AflLockup.astro';
+import { supporters } from '../data/sponsors';
+---
+
+<div class="backers">
+  <div class="backers-group">
+    <span class="eyebrow">Presented By:</span>
+    <AflLockup />
+  </div>
+  <div class="backers-group">
+    <span class="eyebrow">Supported By:</span>
+    {
+      supporters.map((backer) => (
+        <a href={backer.url} target="_blank" rel="noopener noreferrer">
+          <img
+            src={backer.logo}
+            alt={backer.name}
+            class:list={['backers-logo', { inverted: backer.inverted }]}
+            style={backer.scale ? `--scale: ${backer.scale}` : undefined}
+          />
+        </a>
+      ))
+    }
+  </div>
+</div>

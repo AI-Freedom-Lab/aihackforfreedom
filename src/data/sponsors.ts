@@ -4,8 +4,8 @@ export interface Sponsor {
   logo: string;
   /** The logo file is dark-on-light; CSS inverts it for dark backgrounds. */
   inverted?: boolean;
-  /** Extra class for logos that need their own size, e.g. 'sponsor-logo-dci'. */
-  logoClass?: string;
+  /** Height relative to the other logos (default 1), for logos with extra whitespace. */
+  scale?: number;
 }
 
 export const presenter = {
@@ -19,6 +19,6 @@ export const supporters: readonly Sponsor[] = [
     name: 'MIT Digital Currency Initiative',
     url: 'https://dci.mit.edu/',
     logo: '/mit-dci-logo-white.png',
-    logoClass: 'sponsor-logo-dci',
+    scale: 1.3,
   },
 ];

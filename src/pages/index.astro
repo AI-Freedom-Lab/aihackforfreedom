@@ -1,145 +1,106 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import '../styles/pages/index.css';
-import SponsorStrip from '../components/SponsorStrip.astro';
+import '../styles/pages/home.css';
+import Backers from '../components/Backers.astro';
+import Button from '../components/Button.astro';
 import PressCarousel from '../components/PressCarousel.astro';
+import Section from '../components/Section.astro';
 import { event } from '../data/event';
 import { applyCta, siteLinks } from '../data/nav';
+
+const howItWorks = [
+  {
+    title: 'Activist-Led Innovation',
+    body: 'Every team is led by an activist "captain" with a real-world problem to solve. Developers apply to work on activist-proposed solutions, creating meaningful impact from day one.',
+  },
+  {
+    title: 'Team Structure',
+    body: "We're targeting a certain number of teams with one activist and two or three developers per team.",
+  },
+  { title: 'Prize Distribution', body: '$25k prize pool paid in BTC.' },
+];
 ---
 
 <BaseLayout
   title={`${event.name} - ${event.city}`}
   canonical="https://aihackforfreedom.org/"
   navLinks={siteLinks({ onHome: true })}
-  navCta={applyCta}
   footerNote="Rules for the hackathon are subject to change. Please check back for the most up-to-date version."
 >
   <div class="hero" id="top">
     <div class="hero-content">
       <img src="/H4F Brandmark.png" alt="AI Hack for Freedom" class="hero-brandmark" />
       <h1>{event.name.toUpperCase()}</h1>
-      <p class="hero-city">
-        {event.city}
+      <div class="hero-meta stack">
+        <p>{event.city}</p>
+        <p>{event.dates}</p>
+      </div>
+      <Button href={applyCta.href} variant="navy" size="lg" disabled={applyCta.disabled}>{applyCta.label}</Button>
+    </div>
+    <Backers />
+  </div>
+
+  <Section id="info">
+    <div class="card stack">
+      <h2>BUILD THE FUTURE</h2>
+      <p>
+        Join developers, activists, and innovators for an intensive weekend of building cutting-edge solutions that
+        advance freedom, privacy, and decentralized technology.
       </p>
-      <p class="hero-dates">
-        {event.dates}
+    </div>
+  </Section>
+
+  <Section id="expect">
+    <div class="card stack">
+      <h2>WHAT TO EXPECT</h2>
+      <p>
+        AI Hack for Freedom brings together the brightest minds in the Bitcoin and Freedom Tech community to
+        collaborate, innovate, and build the future of decentralized technology.
       </p>
-      <div class="hero-cta-wrap">
-        <a href={applyCta.href} class="hero-cta">APPLY HERE</a>
-      </div>
+      <p>
+        Whether you're a developer or activist, this hackathon is the perfect opportunity to work on meaningful
+        projects, network with like-minded individuals, and contribute to the Freedom Tech ecosystem.
+      </p>
     </div>
-    <SponsorStrip aflLogoClass="sponsor-logo-afl" />
-  </div>
+  </Section>
 
-  <div class="section-wrapper" id="info">
-    <div class="container">
-      <div class="info-box">
-        <div class="info-content">
-          <h2>BUILD THE FUTURE</h2>
-          <p>
-            Join developers, activists, and innovators for an intensive weekend of building cutting-edge solutions that
-            advance freedom, privacy, and decentralized technology.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="section-wrapper" id="expect">
-    <div class="container">
-      <div class="info-box">
-        <div class="info-content">
-          <h2>WHAT TO EXPECT</h2>
-          <p>
-            AI Hack for Freedom brings together the brightest minds in the Bitcoin and Freedom Tech community to
-            collaborate, innovate, and build the future of decentralized technology.
-          </p>
-          <p>
-            Whether you're a developer or activist, this hackathon is the perfect opportunity to work on meaningful
-            projects, network with like-minded individuals, and contribute to the Freedom Tech ecosystem.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="section-wrapper" id="how-it-works">
-    <div class="container">
-      <div class="info-content">
-        <h2 class="section-title-centered">HOW IT WORKS</h2>
-        <div class="how-it-works-grid">
-          <div class="how-it-works-card">
-            <h3>Activist-Led Innovation</h3>
-            <p>
-              Every team is led by an activist "captain" with a real-world problem to solve. Developers apply to work
-              on activist-proposed solutions, creating meaningful impact from day one.
-            </p>
+  <Section id="how-it-works" title="HOW IT WORKS">
+    <div class="grid">
+      {
+        howItWorks.map((step) => (
+          <div class="card stack">
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
           </div>
-          <div class="how-it-works-card">
-            <h3>Team Structure</h3>
-            <p>We're targeting a certain number of teams with one activist and two or three developers per team.</p>
-          </div>
-          <div class="how-it-works-card">
-            <h3>Prize Distribution</h3>
-            <p>$25k prize pool paid in BTC.</p>
-          </div>
-        </div>
-      </div>
+        ))
+      }
     </div>
-  </div>
+  </Section>
 
-  <div class="section-wrapper" id="schedule">
-    <div class="container">
-      <div class="info-box">
-        <div class="info-content">
-          <h2>HACKATHON SCHEDULE</h2>
-          <p>
-            Join us for a Monday welcome reception,<br />followed by intensive building sessions on Tuesday and
-            Wednesday.<br />Mentors will be available throughout the event to guide teams.
-          </p>
-        </div>
-      </div>
+  <Section id="schedule">
+    <div class="card stack">
+      <h2>HACKATHON SCHEDULE</h2>
+      <p>
+        Join us for a Monday welcome reception,<br />followed by intensive building sessions on Tuesday and
+        Wednesday.<br />Mentors will be available throughout the event to guide teams.
+      </p>
     </div>
-  </div>
+  </Section>
 
-  <div class="cta-section" id="register">
-    <div class="container">
-      <div class="cta-box">
-        <div class="cta-content">
-          <h2>APPLICATIONS ARE OPEN</h2>
-          <p>
-            {event.name} is coming to {event.city} on {event.dates}.<br />Apply now to join developers and activists
-            building freedom tech.
-          </p>
-          <div class="cta-button-wrap">
-            <a href={applyCta.href} class="cta-button">APPLY HERE</a>
-          </div>
-        </div>
-      </div>
+  <Section id="register">
+    <div class="card card--dark cta stack">
+      <h2>{event.applicationsOpen ? 'APPLICATIONS ARE OPEN' : 'APPLICATIONS ARE CLOSED'}</h2>
+      <p>
+        {event.name} is coming to {event.city} on {event.dates}.
+        {event.applicationsOpen && (
+          <>
+            <br />Apply now to join developers and activists building freedom tech.
+          </>
+        )}
+      </p>
+      <Button href={applyCta.href} size="lg" disabled={applyCta.disabled}>{applyCta.label}</Button>
     </div>
-  </div>
+  </Section>
 
   <PressCarousel />
 </BaseLayout>
-
-<script>
-  // In-page links smooth-scroll, leaving room for the fixed navbar.
-  const navbar = document.querySelector<HTMLElement>('.navbar');
-  const offset = (navbar ? navbar.offsetHeight : 0) + 20;
-
-  document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener('click', (e) => {
-      const href = anchor.getAttribute('href') ?? '';
-      if (href === '#' || href === '#top') {
-        e.preventDefault();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        return;
-      }
-      const target = document.querySelector(href);
-      if (target) {
-        e.preventDefault();
-        window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - offset, behavior: 'smooth' });
-      }
-    });
-  });
-</script>
