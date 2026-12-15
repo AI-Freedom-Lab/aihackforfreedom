@@ -1,7 +1,6 @@
 ---
 // Every page imports its own stylesheet from src/styles/pages/, which
-// @imports global.css first. Importing CSS here instead would let Astro emit
-// it after page styles on nested layouts, breaking the cascade.
+// @imports site.css first (see the note there).
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { applyCta, siteLinks, type NavCta, type NavLink } from '../data/nav';
@@ -14,7 +13,6 @@ interface Props {
   navLinks?: NavLink[];
   navCta?: NavCta;
   footerNote: string;
-  footerLockup?: boolean;
 }
 
 const {
@@ -25,7 +23,6 @@ const {
   navLinks = siteLinks(),
   navCta = applyCta,
   footerNote,
-  footerLockup = true,
 } = Astro.props;
 ---
 
@@ -56,13 +53,15 @@ const {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
     <Nav links={navLinks} cta={navCta} />
-    <slot />
-    <Footer note={footerNote} lockup={footerLockup} />
+    <main>
+      <slot />
+    </main>
+    <Footer note={footerNote} />
   </body>
 </html>

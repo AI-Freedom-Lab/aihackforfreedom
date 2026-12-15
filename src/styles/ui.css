@@ -1,0 +1,356 @@
+/*
+ * Shared UI pieces. Each is a class (or an Astro component that renders it);
+ * pages compose them and keep only layout of their own.
+ *
+ * Colour hooks, set on an element or an ancestor:
+ *   --bar      accent bar on .card and .surface
+ *   --pill     .pill background (--pill-ink: its text)
+ *   --eyebrow  .eyebrow text colour
+ */
+
+/* ---- Accent bar along the top edge of cards and navy surfaces ---- */
+
+.card,
+.surface {
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before,
+.surface::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--bar-h, 4px);
+  background: var(--bar, var(--gradient-accent));
+}
+
+/* ---- Card: white panel with a navy border ---- */
+
+.card {
+  padding: clamp(20px, 3vw, 32px);
+  font-size: clamp(0.95rem, 1.4vw, 1.05rem);
+  line-height: 1.7;
+  background: rgba(255, 255, 255, 0.97);
+  border: 3px solid var(--navy);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  transition:
+    transform var(--ease),
+    box-shadow var(--ease),
+    border-color var(--ease);
+}
+
+/* Only cards that are links react to hover. */
+a.card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+a.card:hover {
+  transform: translateY(-6px);
+  border-color: var(--lime);
+  box-shadow: var(--shadow-hover);
+}
+
+.card--dark {
+  --bar: var(--gradient-brand);
+  --bar-h: 5px;
+  color: var(--white);
+  background: var(--navy);
+  box-shadow: 0 12px 48px rgba(30, 58, 95, 0.4);
+}
+
+@media (max-width: 768px) {
+  .card {
+    border-width: 2px;
+    border-radius: var(--radius);
+  }
+}
+
+/* ---- Navy surface: hero bands and the form-page overview ---- */
+
+.surface {
+  --bar: var(--gradient-brand);
+  --bar-h: 5px;
+  color: var(--white);
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 50%, var(--navy) 100%) 0% 50% / 200% 200%;
+  animation: shift 15s ease infinite;
+}
+
+.surface h1 {
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Translucent box on a navy surface. */
+.panel {
+  padding: 20px 24px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(196, 217, 60, 0.6);
+  border-radius: var(--radius);
+}
+
+/* ---- Buttons (components/Button.astro) ---- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.8em 1.6em;
+  border-radius: var(--radius-sm);
+  background: var(--chartreuse);
+  color: var(--navy);
+  font: 700 clamp(0.8rem, 2vw, 0.9rem) / 1.2 var(--font-display);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background var(--ease),
+    color var(--ease),
+    transform var(--ease);
+}
+
+.btn:hover {
+  background: var(--lime);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+.btn--navy {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.btn--lg {
+  padding: 1em 2.4em;
+  font-size: clamp(0.9rem, 1.8vw, 1.1rem);
+  box-shadow: 0 4px 20px rgba(30, 58, 95, 0.25);
+}
+
+.btn[aria-disabled="true"] {
+  opacity: 0.45;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+/* ---- Pills and small labels ---- */
+
+.pill {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--pill, var(--navy));
+  color: var(--pill-ink, var(--white));
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.pill--soft {
+  background: rgba(196, 217, 60, 0.35);
+  color: var(--navy);
+}
+
+.pill--outline {
+  padding: 8px 18px;
+  background: transparent;
+  border: 2px solid rgba(196, 217, 60, 0.6);
+  transition:
+    background var(--ease),
+    color var(--ease);
+}
+
+.pill--outline:hover {
+  background: var(--chartreuse);
+  color: var(--navy);
+}
+
+.eyebrow {
+  display: block;
+  color: var(--eyebrow, var(--lime));
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Text link with a chartreuse underline. */
+.link {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 2px solid var(--chartreuse);
+  transition: border-color var(--ease);
+}
+
+.link:hover {
+  border-color: currentColor;
+}
+
+/* Heading with a short gradient rule under it. */
+.accent-title::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  margin-top: 12px;
+  border-radius: 2px;
+  background: var(--gradient-accent);
+}
+
+/* Centred section heading (components/Section.astro). */
+.section-title {
+  margin-bottom: clamp(20px, 3vw, 36px);
+  text-align: center;
+}
+
+.section-title::after {
+  margin-inline: auto;
+}
+
+/* ---- Page hero band (components/PageHero.astro) ---- */
+
+.page-hero {
+  padding: clamp(48px, 8vw, 80px) var(--gutter) clamp(40px, 7vw, 70px);
+  text-align: center;
+}
+
+.page-hero-mark {
+  height: clamp(56px, 8vw, 70px);
+  margin-bottom: 20px;
+  filter: brightness(0) invert(1);
+}
+
+.page-hero h1 {
+  margin-bottom: 18px;
+}
+
+.page-hero p {
+  max-width: 720px;
+  margin-inline: auto;
+  font-size: clamp(1rem, 2vw, 1.1rem);
+  opacity: 0.9;
+}
+
+/* ---- Timed schedule rows (components/ScheduleList.astro) ---- */
+
+.schedule {
+  list-style: none;
+}
+
+.schedule li {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(12px, 3vw, 24px);
+  padding-block: 14px;
+}
+
+.schedule li + li {
+  border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+}
+
+.schedule .pill {
+  --pill: var(--lime);
+  --pill-ink: var(--navy);
+  flex: 0 0 11rem;
+  font-size: 0.8rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .schedule li {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .schedule .pill {
+    flex: none;
+  }
+}
+
+/* ---- Logos: AI Freedom Lab lockup and the backers strip ---- */
+
+.lockup {
+  --lockup-h: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--lockup-h) * 0.15);
+  width: fit-content;
+}
+
+.lockup a,
+.backers a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--white);
+  text-decoration: none;
+  opacity: 0.9;
+  transition:
+    opacity var(--ease),
+    transform var(--ease);
+}
+
+.lockup a:hover,
+.backers a:hover {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+.lockup-logo {
+  height: var(--lockup-h);
+}
+
+.lockup-sub img {
+  height: calc(var(--lockup-h) * 0.55);
+}
+
+.lockup-sub span {
+  font-size: calc(var(--lockup-h) * 0.38);
+  line-height: 1;
+  letter-spacing: 0.04em;
+}
+
+/* "Presented By / Supported By" (components/Backers.astro). Text takes the
+   surrounding colour: navy on the home hero, white on the form pages. */
+.backers {
+  --logo-h: clamp(30px, 3.5vw, 42px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 16px 32px;
+}
+
+.backers-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px 16px;
+}
+
+.backers .eyebrow {
+  color: inherit;
+  opacity: 0.85;
+}
+
+.backers .lockup {
+  --lockup-h: calc(var(--logo-h) * 0.7);
+}
+
+.backers-logo {
+  height: calc(var(--logo-h) * var(--scale, 1));
+}
+
+.backers-logo.inverted {
+  filter: brightness(0) invert(1);
+}

@@ -1,0 +1,22 @@
+---
+// Timed rows: a time pill, then what happens. Used for each day on /schedule
+// and for the judge timetable on /judge.
+import type { ScheduleItem } from '../data/schedule';
+
+interface Props {
+  items: readonly ScheduleItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<ol class="schedule">
+  {
+    items.map((item) => (
+      <li>
+        <span class="pill">{item.time}</span>
+        <div set:html={item.html} />
+      </li>
+    ))
+  }
+</ol>

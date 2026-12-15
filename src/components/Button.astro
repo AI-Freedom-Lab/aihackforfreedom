@@ -1,0 +1,23 @@
+---
+// Link styled as a button (.btn in styles/ui.css). A disabled button keeps
+// its label but drops the link.
+interface Props {
+  href: string;
+  variant?: 'navy';
+  size?: 'lg';
+  disabled?: boolean;
+  external?: boolean;
+  class?: string;
+}
+
+const { href, variant, size, disabled = false, external = false, class: className } = Astro.props;
+---
+
+<a
+  href={disabled ? undefined : href}
+  class:list={['btn', variant && `btn--${variant}`, size && `btn--${size}`, className]}
+  role={disabled ? 'link' : undefined}
+  aria-disabled={disabled ? 'true' : undefined}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}><slot /></a
+>

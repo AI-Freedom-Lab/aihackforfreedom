@@ -1,0 +1,17 @@
+---
+// Navy title band at the top of /winners and /schedule. Extra content (such
+// as jump links) goes in the slot, under the intro.
+interface Props {
+  title: string;
+  intro: string;
+}
+
+const { title, intro } = Astro.props;
+---
+
+<header class="page-hero surface">
+  <img src="/H4F Brandmark.png" alt="AI Hack for Freedom" class="page-hero-mark" />
+  <h1>{title}</h1>
+  <p>{intro}</p>
+  <slot />
+</header>

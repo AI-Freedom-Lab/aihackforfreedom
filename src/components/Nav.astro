@@ -1,4 +1,5 @@
 ---
+import Button from './Button.astro';
 import type { NavCta, NavLink } from '../data/nav';
 
 interface Props {
@@ -10,38 +11,38 @@ const { links, cta } = Astro.props;
 ---
 
 <nav class="navbar">
-  <div class="hamburger" id="hamburger">
+  <button class="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu">
     <span></span>
     <span></span>
     <span></span>
-  </div>
-  <div class="navbar-content" id="navbarContent">
-    {links.map((link) => <a href={link.href} class={link.active ? 'active' : undefined}>{link.label}</a>)}
-    <a href={cta.href} class="nav-apply-btn">{cta.label}</a>
+  </button>
+  <div class="navbar-content" id="nav-menu">
+    {
+      links.map((link) => (
+        <a href={link.href} class="nav-link" aria-current={link.active ? 'page' : undefined}>
+          {link.label}
+        </a>
+      ))
+    }
+    <Button href={cta.href} disabled={cta.disabled} class="nav-cta">{cta.label}</Button>
   </div>
 </nav>
 
 <script>
-  // Mobile menu: toggle on the hamburger, close on a link click or a click outside.
+  // Mobile menu: the hamburger toggles it; a link click or a click outside closes it.
   const navbar = document.querySelector<HTMLElement>('.navbar');
-  const hamburger = document.getElementById('hamburger');
-  const navbarContent = document.getElementById('navbarContent');
+  const hamburger = navbar?.querySelector<HTMLButtonElement>('.hamburger');
 
-  if (navbar && hamburger && navbarContent) {
-    const close = () => {
-      hamburger.classList.remove('active');
-      navbarContent.classList.remove('active');
+  if (navbar && hamburger) {
+    const setOpen = (open: boolean) => {
+      navbar.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', String(open));
     };
 
-    hamburger.addEventListener('click', () => {
-      hamburger.classList.toggle('active');
-      navbarContent.classList.toggle('active');
-    });
-
-    navbarContent.querySelectorAll('a').forEach((link) => link.addEventListener('click', close));
-
+    hamburger.addEventListener('click', () => setOpen(!navbar.classList.contains('open')));
+    navbar.querySelectorAll('.navbar-content a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
     document.addEventListener('click', (event) => {
-      if (!navbar.contains(event.target as Node) && navbarContent.classList.contains('active')) close();
+      if (!navbar.contains(event.target as Node)) setOpen(false);
     });
   }
 </script>

@@ -1,4 +1,5 @@
 ---
+import Section from './Section.astro';
 import WinnerCard from './WinnerCard.astro';
 import type { PastEvent } from '../data/winners';
 
@@ -9,20 +10,18 @@ interface Props {
 const { event } = Astro.props;
 ---
 
-<section class="event-section" id={event.id}>
-  <div class="container">
-    <div class="event-header">
-      <div>
-        <span class="event-label">AI Hack for Freedom {event.edition}</span>
-        <h2>{event.city}</h2>
-        <div class="event-meta">{event.month} &middot; {event.teams} teams &middot; Prizes paid in Bitcoin</div>
-      </div>
-      <a href={event.announcementUrl} target="_blank" rel="noopener noreferrer" class="event-source">
-        Read the HRF announcement &rarr;
-      </a>
+<Section id={event.id}>
+  <div class="event-header">
+    <div>
+      <span class="eyebrow">AI Hack for Freedom {event.edition}</span>
+      <h2 class="accent-title">{event.city}</h2>
+      <div class="event-meta">{event.month} &middot; {event.teams} teams &middot; Prizes paid in Bitcoin</div>
     </div>
-    <div class="winners-grid">
-      {event.winners.map((winner) => <WinnerCard winner={winner} />)}
-    </div>
+    <a href={event.announcementUrl} target="_blank" rel="noopener noreferrer" class="link">
+      Read the HRF announcement &rarr;
+    </a>
   </div>
-</section>
+  <div class="grid">
+    {event.winners.map((winner) => <WinnerCard winner={winner} />)}
+  </div>
+</Section>

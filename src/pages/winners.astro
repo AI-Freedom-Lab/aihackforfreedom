@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/pages/winners.css';
 import EventWinners from '../components/EventWinners.astro';
+import PageHero from '../components/PageHero.astro';
 import { pastEvents } from '../data/winners';
 import { siteLinks } from '../data/nav';
 
@@ -15,17 +16,14 @@ const editions = new Intl.ListFormat('en', { type: 'conjunction' }).format(pastE
   navLinks={siteLinks({ active: 'winners' })}
   footerNote="AI Hack for Freedom is presented by the AI Freedom Lab at Bitcoin Park."
 >
-  <header class="winners-hero">
-    <img src="/H4F Brandmark.png" alt="AI Hack for Freedom" class="hero-brandmark" />
-    <h1>PAST WINNERS</h1>
-    <p>
-      At every AI Hack for Freedom, activist team captains and open-source developers build tools for movements living
-      under repression. Here are the top three teams from each event.
-    </p>
-    <div class="event-jump">
-      {pastEvents.map((e) => <a href={`#${e.id}`}>H4F {e.edition} &middot; {e.city}</a>)}
+  <PageHero
+    title="PAST WINNERS"
+    intro="At every AI Hack for Freedom, activist team captains and open-source developers build tools for movements living under repression. Here are the top three teams from each event."
+  >
+    <div class="jump">
+      {pastEvents.map((e) => <a href={`#${e.id}`} class="pill pill--outline">H4F {e.edition} &middot; {e.city}</a>)}
     </div>
-  </header>
+  </PageHero>
 
   {pastEvents.map((e) => <EventWinners event={e} />)}
 </BaseLayout>
